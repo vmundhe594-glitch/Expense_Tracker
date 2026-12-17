@@ -1,4 +1,5 @@
-
+import csv
+import os
 class expense:
     def __init__(self,Amount,category,Description,Date):
        self.Amount=Amount
@@ -16,6 +17,35 @@ class Expensetracker:
     def __init__(self):
      self.expenses=[]
 
+    def save_expense(self,expense):
+        with open("expenses.csv","a",newline="")as file:
+            writer=csv.writer(file)
+
+            writer.writerow([
+                expense.Amount,
+                expennse.category,
+                expense.Description,
+                expense.Date
+            ])
+    def load_expenses(self):
+    if not os.path.exists("expenses.csv"):
+        return
+
+    with open("expenses.csv", "r", newline="") as file:
+        reader = csv.reader(file)
+
+        for row in reader:
+            amount = float(row[0])
+            category = row[1]
+            description = row[2]
+            date = row[3]
+
+            new_expense = expense(
+                amount, category, description, date
+            )
+
+            self.expenses.append(new_expense)
+
     def add_expense(self):
       try:
           Amount=float(input("Enter Amount:"))
@@ -29,6 +59,8 @@ class Expensetracker:
 
           new_expense=expense(Amount,category,description,date)
           self.expenses.append(new_expense)
+          self.save_expense(new_expense)
+
           print("Expense added successfully!")
       except ValueError:
        print("Invalid amount!")
@@ -91,6 +123,7 @@ class Expensetracker:
      except ValueError:
       print("please enter a valid number.")
 tracker=Expensetracker()
+tracker.load_expenses()
 
 while True:
    print("""
@@ -125,4 +158,5 @@ while True:
     print("Exit")
     break
 print("Expense deleted successfully!")
+
 
