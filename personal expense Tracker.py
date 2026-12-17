@@ -33,6 +33,8 @@ class Expensetracker:
 
     with open("expenses.csv", "r", newline="") as file:
         reader = csv.reader(file)
+        
+        next(reader, None) 
 
         for row in reader:
             amount = float(row[0])
