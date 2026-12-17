@@ -23,15 +23,15 @@ class Expensetracker:
 
             writer.writerow([
                 expense.Amount,
-                expennse.category,
+                expense.category,
                 expense.Description,
                 expense.Date
             ])
     def load_expenses(self):
-    if not os.path.exists("expenses.csv"):
+     if not os.path.exists("expenses.csv"):
         return
 
-    with open("expenses.csv", "r", newline="") as file:
+     with open("expenses.csv", "r", newline="") as file:
         reader = csv.reader(file)
         
         next(reader, None) 
@@ -47,6 +47,20 @@ class Expensetracker:
             )
 
             self.expenses.append(new_expense)
+
+    def update_csv(self):
+        with open("expenses.csv", "w", newline="") as file:
+            writer = csv.writer(file)
+
+            writer.writerow(["Amount", "Category", "Description", "Date"])
+
+            for exp in self.expenses:
+                writer.writerow([
+                    exp.Amount,
+                    exp.category,
+                    exp.Description,
+                    exp.Date
+                ])
 
     def add_expense(self):
       try:
@@ -121,6 +135,7 @@ class Expensetracker:
         print("Invalid expense number.")
         return
        self.expenses.pop(delete-1)  
+       self.update_csv()
        print("Expense deleted successfully!")
      except ValueError:
       print("please enter a valid number.")
